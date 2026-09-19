@@ -57,4 +57,12 @@ and the evaluation of your work. For instance, you detail precisely
 the status of project, i.e. your progress on the project in the form
 of a task list (as proposed in the Labs).
 
-TODO
+- TP02: REST for microservice MiniSocs Frontend
+  setting up an abstract resource base class and inheritant resources
+  for health-check, users, social networks and messages as REST endpoints.
+  These endpoints are:
+  * /isready: ReadyResource.java handles a GET healthcheck returning body "isready",
+  * /user/add: UserResource.java handles a POST request for new user creation,
+  * /socialnetwork/create: SocialNetworkResource.java handles a POST request for new social network creation,
+  * /participation/post: ParticipationResource.java handles a PUT request for posting a message on a social network,
+  These endpoints are tested with a mock server set up on TestRESTAdapter.java.
