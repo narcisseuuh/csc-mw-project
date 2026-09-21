@@ -28,9 +28,9 @@ Contributor(s):
 
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    <jersey.version>4.0.0-M2</jersey.version>
+    <jersey.version>4.0.2</jersey.version>
     <derby.version>10.17.1.0</derby.version>
-    <eclipselink.version>5.0.1</eclipselink.version>
+    <eclipselink.version>4.0.8</eclipselink.version> <!-- pb with > 4.0.8 (jersey?) -->
   </properties>
 
   <dependencyManagement>
@@ -70,7 +70,6 @@ Contributor(s):
     <dependency>
       <groupId>org.glassfish.jersey.media</groupId>
       <artifactId>jersey-media-json-jackson</artifactId>
-      <version>${jersey.version}</version>
     </dependency>
     <!-- reflections for getting classes that implement an interface -->
     <dependency>
@@ -86,6 +85,13 @@ Contributor(s):
     <dependency>
       <groupId>org.glassfish.jersey.media</groupId>
       <artifactId>jersey-media-moxy</artifactId>
+      <exclusions>
+        <exclusion>
+          <groupId>org.eclipse.persistence</groupId>
+          <artifactId>org.eclipse.persistence.moxy</artifactId>
+          <!-- pb: introduce erroneous dependency 5.0.0-B09 -->
+        </exclusion>
+      </exclusions>
     </dependency>
     <!-- Jersey CDI -->
     <dependency>
@@ -96,7 +102,6 @@ Contributor(s):
     <dependency>
       <groupId>org.glassfish.jersey.media</groupId>
       <artifactId>jersey-media-sse</artifactId>
-      <version>${jersey.version}</version>
     </dependency>
     <!-- junit testing -->
     <dependency>
