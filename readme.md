@@ -60,9 +60,33 @@ of a task list (as proposed in the Labs).
 - TP02: REST for microservice MiniSocs Frontend
   setting up an abstract resource base class and inheritant resources
   for health-check, users, social networks and messages as REST endpoints.
-  These endpoints are:
-  * /isready: ReadyResource.java handles a GET healthcheck returning body "isready",
-  * /user/add: UserResource.java handles a POST request for new user creation,
-  * /socialnetwork/create: SocialNetworkResource.java handles a POST request for new social network creation,
-  * /participation/post: ParticipationResource.java handles a PUT request for posting a message on a social network,
-  These endpoints are tested with a mock server set up on TestRESTAdapter.java.
+
+  | Use case | URI path | Resource class | HTTP method | Inputs | Outputs |
+  | --- | --- | --- | --- | --- | --- |
+  | / | `/isready` | `ReadyResource` | GET | / | `isready` |
+  | create a user | `/user/add` | `UserResource` | POST | `AddUserCommand` as body | / |
+  | create a social network | `/socialnetwork/create` | `SocialNetworkResource` | POST | `CreateSocialNetworkCommand` as body | / |
+  | post a message | `/participation/post` | `ParticipationResource` | PUT | `PostMessageCommand` as body | / |
+
+  These endpoints are tested with a mock server set up on `TestRESTAdapter.java`.
+- TP02 BONUS: REST for microservice MiniSocs Frontend
+  setting up extra endpoints from existing resources
+  for listing of social networks/users/members/
+  moderators; for adding members to a social network;
+  for closing a user account or a social network; and
+  for reading/moderation over social network messages
+  as REST endpoints.
+
+  | Use case | URI path | Resource class | HTTP method | Inputs | Outputs |
+  | --- | --- | --- | --- | --- | --- |
+  | read latest messages | `/participation/{socialnetwork}/read` | `ParticipationResource` | POST | `socialnetwork` path parameter; user pseudo as body | `NewMessages` |
+  | moderate a message | `/participation/{socialnetwork}/moderate` | `ParticipationResource` | POST | `socialnetwork` path parameter; `ModerateMessageCommand` as body | / |
+  | list users | `/user/list` | `UserResource` | GET | / | `UserListBean` |
+  | deactivate a user account | `/user/{pseudo}/deactivate` | `UserResource` | DELETE | `pseudo` path parameter | / |
+  | list social networks | `/socialnetwork/list` | `SocialNetworkResource` | GET | / | `SocialNetworkListBean` |
+  | close a social network | `/socialnetwork/{socialnetwork}/close` | `SocialNetworkResource` | DELETE | `socialnetwork` path parameter; moderator `pseudo` query parameter | / |
+  | list social network members | `/socialnetwork/{socialnetwork}/members` | `SocialNetworkResource` | GET | `socialnetwork` path parameter | `UserListBean` |
+  | list social network moderators | `/socialnetwork/{socialnetwork}/moderators` | `SocialNetworkResource` | GET | `socialnetwork` path parameter | `UserListBean` |
+  | add a member to a social network | `/socialnetwork/{socialnetwork}/add_member` | `SocialNetworkResource` | PUT | `socialnetwork` path parameter; moderator `pseudo` query parameter; member pseudo as body | / |
+
+  These endpoints are tested with a mock server set up on `TestRESTAdapter.java`.
