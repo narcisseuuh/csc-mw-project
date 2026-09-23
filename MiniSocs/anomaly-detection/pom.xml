@@ -25,7 +25,6 @@ Contributor(s):
     <artifactId>minisocs-BOM</artifactId>
     <version>1.0-SNAPSHOT</version>
   </parent>
-  <groupId>minisocs</groupId>
   <artifactId>minisocs-anomaly-detection</artifactId>
   <packaging>pom</packaging>
   <name>Anomaly detection for MINI SOCial networkS, frontend</name>

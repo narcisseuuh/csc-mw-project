@@ -27,7 +27,8 @@ import java.util.Objects;
  */
 public sealed interface Command permits AddUserCommand, DeactivateUserAccountCommand, CreateSocialNetworkCommand,
 		ListModeratorsSocialNetworkCommand, CloseSocialNetworkCommand, AddMemberToSocialNetworkCommand,
-		ListMembersSocialNetworkCommand, PostMessageCommand, ModerateMessageCommand, ReadLatestMessagesCommand {
+		ListMembersSocialNetworkCommand, PostMessageCommand, ModerateMessageCommand, ReadLatestMessagesCommand,
+		AddAnomalyDetectionCommand {
 	/**
 	 * Verifies that the command is not null.
 	 * 

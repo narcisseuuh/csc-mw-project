@@ -18,16 +18,20 @@ Initial developer(s): Denis Conan
 Contributor(s):
 */
 
-package anomalydetection.api.port.driving.fordetecting.events.consumed;
+package anomalydetection.api.port.driving.fordetecting.events;
+
+import java.util.Objects;
 
 /**
- * This record is the command for detecting anomalies in a message.
- * 
- * @param message the message to add and to use for detecting anomalies.
+ * This interface models the concept of event of the API.
  */
-public record AddNewMessageAndDetectAnomalyConsumedEvent(Message message) implements ConsumedEvent {
-	@Override
-	public String toString() {
-		return "AddNewMessageAndDetectAnomalyConsumedEvent [message=" + message + "]";
+public sealed interface Event permits AddAnomalyDetectionEvent, AddNewMessageAndDetectAnomalyEvent {
+	/**
+	 * Verifies that the event is not null.
+	 * 
+	 * @param command the command.
+	 */
+	static void validateNotNulCommand(final Event command) {
+		Objects.requireNonNull(command, "command cannot be null");
 	}
 }

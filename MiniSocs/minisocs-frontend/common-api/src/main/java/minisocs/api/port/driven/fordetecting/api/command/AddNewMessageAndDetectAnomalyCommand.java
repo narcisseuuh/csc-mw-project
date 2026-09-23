@@ -18,22 +18,16 @@ Initial developer(s): Denis Conan
 Contributor(s):
 */
 
-package anomalydetection.api.port.driving.fordetecting.events.consumed;
-
-import anomalydetection.api.constants.AnomalyType;
-import anomalydetection.api.port.driving.fordetecting.api.DetectionTarget;
+package minisocs.api.port.driven.fordetecting.api.command;
 
 /**
- * This record is the command for adding a type of anomalies for a detection
- * target.
+ * This record is the command for detecting anomalies in a message.
  * 
- * @param target      the detection target.
- * @param anomalyType the type of anomaly to detect.
+ * @param message the message to add and to use for detecting anomalies.
  */
-public record AddAnomalyDetectionConsumedEvent(DetectionTarget target, AnomalyType anomalyType)
-		implements ConsumedEvent {
+public record AddNewMessageAndDetectAnomalyCommand(MessageForDetection message) {
 	@Override
 	public String toString() {
-		return "AddAnomalyDetectionConsumedEvent [target=" + target + ", anomalyType=" + anomalyType + "]";
+		return "AddNewMessageAndDetectAnomalyCommand [message=" + message + "]";
 	}
 }

@@ -15,23 +15,16 @@ You should have received a copy of the GNU Lesser General Public License
 along with the course CSC5002.  If not, see <http://www.gnu.org/licenses/>.
 
 Initial developer(s): Denis Conan
-Contributor(s):
+Contributor(s): J. Paul Gibson (translation to English)
 */
 
-package anomalydetection.api.port.driving.fordetecting.events.consumed;
-
-import java.util.Objects;
+package anomalydetection.api.port.driven.foralerting.events;
 
 /**
- * This interface models the concept of command of the API.
+ * This interface models the concept of event.
+ * 
+ * <br>
+ * Since this is for defining the API of the hexagon, the interface is sealed.
  */
-public sealed interface ConsumedEvent permits AddAnomalyDetectionConsumedEvent, AddNewMessageAndDetectAnomalyConsumedEvent {
-	/**
-	 * Verifies that the command is not null.
-	 * 
-	 * @param command the command.
-	 */
-	static void validateNotNulCommand(final ConsumedEvent command) {
-		Objects.requireNonNull(command, "command cannot be null");
-	}
+public sealed interface Event permits ExceptionEvent, AnomalyDetectionEvent {
 }

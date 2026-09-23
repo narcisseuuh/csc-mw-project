@@ -31,8 +31,8 @@ import anomalydetection.api.constants.AnomalyType;
 import anomalydetection.api.exceptions.UnfeasibleOperation;
 import anomalydetection.api.port.driving.fordetecting.api.AnomalyDetectionAPI;
 import anomalydetection.api.port.driving.fordetecting.api.DetectionTarget;
-import anomalydetection.api.port.driving.fordetecting.events.consumed.AddAnomalyDetectionConsumedEvent;
-import anomalydetection.api.port.driving.fordetecting.events.consumed.AddNewMessageAndDetectAnomalyConsumedEvent;
+import anomalydetection.api.port.driving.fordetecting.events.AddAnomalyDetectionEvent;
+import anomalydetection.api.port.driving.fordetecting.events.AddNewMessageAndDetectAnomalyEvent;
 
 /**
  * This class is the facade of the software application.
@@ -47,13 +47,15 @@ public class AnomalyDetection implements AnomalyDetectionAPI {
 
 	/**
 	 * constructs the hexagon.
+	 * 
+	 * @param forAlerting the reference to the driven adapter for alerting.
 	 */
 	public AnomalyDetection() {
 		this.detectors = new HashMap<>();
 	}
 
 	@Override
-	public void addAnAnomalyDetectionType(final AddAnomalyDetectionConsumedEvent event) throws UnfeasibleOperation {
+	public void addAnAnomalyDetectionType(final AddAnomalyDetectionEvent event) throws UnfeasibleOperation {
 		ANOMALY.info("{}", () -> event);
 		if (event == null) {
 			throw new IllegalArgumentException("event cannot be null");
@@ -87,7 +89,7 @@ public class AnomalyDetection implements AnomalyDetectionAPI {
 	}
 
 	@Override
-	public void addNewMessageAndPerformAnomalyDetection(final AddNewMessageAndDetectAnomalyConsumedEvent event) {
+	public void addNewMessageAndPerformAnomalyDetection(final AddNewMessageAndDetectAnomalyEvent event) {
 		ANOMALY.info("{}", () -> event);
 		if (event == null) {
 			throw new IllegalArgumentException("event cannot be null");

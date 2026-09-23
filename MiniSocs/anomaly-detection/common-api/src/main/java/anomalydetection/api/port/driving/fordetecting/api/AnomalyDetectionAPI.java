@@ -21,8 +21,8 @@ Contributor(s):
 package anomalydetection.api.port.driving.fordetecting.api;
 
 import anomalydetection.api.exceptions.UnfeasibleOperation;
-import anomalydetection.api.port.driving.fordetecting.events.consumed.AddAnomalyDetectionConsumedEvent;
-import anomalydetection.api.port.driving.fordetecting.events.consumed.AddNewMessageAndDetectAnomalyConsumedEvent;
+import anomalydetection.api.port.driving.fordetecting.events.AddAnomalyDetectionEvent;
+import anomalydetection.api.port.driving.fordetecting.events.AddNewMessageAndDetectAnomalyEvent;
 
 /**
  * This interface is the API of the anomaly detection microservice.
@@ -36,12 +36,12 @@ public interface AnomalyDetectionAPI {
 	 * @param event the event to consume.
 	 * @throws UnfeasibleOperation in case of problem.
 	 */
-	void addAnAnomalyDetectionType(AddAnomalyDetectionConsumedEvent event) throws UnfeasibleOperation;
+	void addAnAnomalyDetectionType(AddAnomalyDetectionEvent event) throws UnfeasibleOperation;
 
 	/**
 	 * adds a new message and perform anomaly detection.
 	 * 
 	 * @param event the event to consume.
 	 */
-	void addNewMessageAndPerformAnomalyDetection(AddNewMessageAndDetectAnomalyConsumedEvent event);
+	void addNewMessageAndPerformAnomalyDetection(AddNewMessageAndDetectAnomalyEvent event);
 }

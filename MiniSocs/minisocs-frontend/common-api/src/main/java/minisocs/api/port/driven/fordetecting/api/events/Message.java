@@ -18,7 +18,7 @@ Initial developer(s): Denis Conan
 Contributor(s):
 */
 
-package anomalydetection.api.port.driving.fordetecting.events.consumed;
+package minisocs.api.port.driven.fordetecting.api.events;
 
 import java.time.Instant;
 
