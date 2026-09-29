@@ -23,6 +23,7 @@ package minisocs;
 import java.util.List;
 
 import minisocs.api.exceptions.UnfeasibleOperation;
+import minisocs.api.port.driving.forrequestingminisocs.commands.AddAnomalyDetectionCommand;
 import minisocs.api.port.driving.forrequestingminisocs.commands.AddMemberToSocialNetworkCommand;
 import minisocs.api.port.driving.forrequestingminisocs.commands.AddUserCommand;
 import minisocs.api.port.driving.forrequestingminisocs.commands.CloseSocialNetworkCommand;
@@ -169,4 +170,13 @@ public interface MiniSocsAPI {
 	 * emulates the end of the day.
 	 */
 	void emulateEndOfDay() throws UnfeasibleOperation;
+
+	/**
+	 * traduces AddAnomalyDetectionCommand to AddAnomalyDetectionEvent and publishes the
+	 * event using the “produce“ adapter.
+	 * 
+	 * @param command the command.
+	 * @throws UnfeasibleOperation in case of problems with the preconditions.
+	 */
+	void addAnAnomalyDetectionType(AddAnomalyDetectionCommand command) throws UnfeasibleOperation;
 }

@@ -17,7 +17,7 @@ sleep 5
 # kill a previous microservice
 pkill -f MainAnomalyDetection
 # start the microservice
-../../anomaly-detection/hexagon/start_anomalydetection.sh "amqp://localhost:5672"
+../../anomaly-detection/hexagon/start_anomalydetection.sh "localhost"
 sleep 3
 
 # start the MiniSocs frontend / application
@@ -53,7 +53,6 @@ if [ -n "$procNumber" ]; then
 fi
 
 # kill the anomaly detection microservice
-# TODO adapt the name of main class of the Anomaly Detection microservice
 pkill -f MainAnomalyDetection
 
 # stop the rabbitmq server

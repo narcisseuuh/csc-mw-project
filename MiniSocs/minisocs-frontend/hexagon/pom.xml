@@ -35,5 +35,10 @@ Contributor(s):
       <artifactId>minisocs-frontend.common-api</artifactId>
       <version>${project.version}</version>
     </dependency>
+    <dependency>
+      <groupId>minisocs</groupId>
+      <artifactId>minisocs-anomaly-detection.common-api</artifactId>
+      <version>${project.version}</version>
+    </dependency>
   </dependencies>
 </project>

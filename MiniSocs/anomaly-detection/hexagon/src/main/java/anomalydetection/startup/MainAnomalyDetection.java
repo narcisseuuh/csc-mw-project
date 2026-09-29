@@ -1,17 +1,14 @@
 package anomalydetection.startup;
 
 import java.io.IOException;
-import java.time.Instant;
 import java.util.concurrent.TimeoutException;
 
 import org.apache.logging.log4j.Level;
 
 import anomalydetection.AMQPAdapterConsumer;
 import anomalydetection.AMQPAdapterProducer;
-import anomalydetection.api.port.driving.fordetecting.events.AddNewMessageAndDetectAnomalyEvent;
-import anomalydetection.api.port.driving.fordetecting.events.Message;
+import anomalydetection.api.constants.AMQPNames;
 import anomalydetection.common.Log;
-import anomalydetection.common.UtilSerialiser;
 
 /**
  * This class contains the static main method to start up the anomaly detection
@@ -23,9 +20,9 @@ public final class MainAnomalyDetection {
 	private AMQPAdapterProducer producer = null;
 
 	private MainAnomalyDetection(
-		final String consumerName, final String host, final String routingKey
+		final String consumerName, final String host
 	) throws IOException, TimeoutException {
-		producer = new AMQPAdapterProducer(routingKey, host);
+		producer = new AMQPAdapterProducer(host);
 		consumer = new AMQPAdapterConsumer(consumerName, host, producer);
 	}
 
@@ -42,32 +39,19 @@ public final class MainAnomalyDetection {
 		if (args[0] == null || args[0].isEmpty()) {
 			throw new IllegalArgumentException("broker URI cannot be null or empty");
 		}
-		AddNewMessageAndDetectAnomalyEvent anomalyDetectionEvent =
-			new AddNewMessageAndDetectAnomalyEvent(
-				new Message("socialNetwork", "pseudo", Instant.now(), "content")
-			);
 		var brokerURI = args[0];
 		Log.setLevel(Log.AMQP, Level.INFO);
 		Log.setLevel(Log.ANOMALY, Level.INFO);
+		MainAnomalyDetection anomalyDetection = null;
 		try {
-			MainAnomalyDetection anomalyDetection =
+			anomalyDetection =
 				new MainAnomalyDetection(
-					"administrator", brokerURI, genAdminRoutingKey()
+					AMQPNames.ANOMALY_DETECTION.toString(), brokerURI
 				);
-			anomalyDetection.producer.publish(
-				UtilSerialiser.writeValueAsString(anomalyDetectionEvent),
-				AddNewMessageAndDetectAnomalyEvent.class.getSimpleName()
-			);
 			anomalyDetection.consumer.consume();
-			anomalyDetection.consumer.close();
-			anomalyDetection.producer.close();
 		} catch (IOException | TimeoutException e) {
 			System.out.println("failed: " + e.getLocalizedMessage());
 		}
 		Thread.currentThread().join();
-	}
-
-	private static String genAdminRoutingKey() {
-		return String.join(".", AMQPAdapterProducer.EXCHANGE_NAME, "administrator");
 	}
 }

@@ -22,6 +22,7 @@ package minisocs;
 
 import static minisocs.common.Log.MINISOCS;
 
+import java.io.IOException;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -30,8 +31,11 @@ import org.apache.commons.validator.routines.EmailValidator;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 
+import anomalydetection.api.port.driving.fordetecting.events.AddNewMessageAndDetectAnomalyEvent;
 import minisocs.api.constants.NewMessageNotificationStrategy;
 import minisocs.api.exceptions.UnfeasibleOperation;
+import minisocs.api.port.driven.fordetecting.api.events.AddAnomalyDetectionEvent;
+import minisocs.api.port.driving.forrequestingminisocs.commands.AddAnomalyDetectionCommand;
 import minisocs.api.port.driving.forrequestingminisocs.commands.AddMemberToSocialNetworkCommand;
 import minisocs.api.port.driving.forrequestingminisocs.commands.AddUserCommand;
 import minisocs.api.port.driving.forrequestingminisocs.commands.CloseSocialNetworkCommand;
@@ -45,6 +49,8 @@ import minisocs.api.port.driving.forrequestingminisocs.commands.ReadLatestMessag
 import minisocs.api.port.driving.forrequestingminisocs.returnvalues.NewMessages;
 import minisocs.api.port.driving.forrequestingminisocs.returnvalues.SocialNetworkReturnValue;
 import minisocs.api.port.driving.forrequestingminisocs.returnvalues.UserReturnValue;
+import minisocs.common.UtilSerialiser;
+import anomalydetection.api.port.driving.fordetecting.events.Message;
 
 /**
  * This class is the facade of the software application.
@@ -65,6 +71,10 @@ public class MiniSocs implements MiniSocsAPI {
 	 * Façade. It can be null.
 	 */
 	private NotificationManager notificationManager;
+	/**
+	 * the adapter to produce AnomalyDetectionEvents.
+	 */
+	AMQPAnomalyDetectionProducer producer;
 
 	/**
 	 * builds an instance of the system.
@@ -79,6 +89,23 @@ public class MiniSocs implements MiniSocsAPI {
 		this.users = new HashMap<>();
 		this.socialNetworks = new HashMap<>();
 		this.notificationManager = notificationManager;
+	}
+
+	/**
+	 * builds an instance of the system with the AnomalyDetectionEvent producer.
+	 * 
+	 * <p>
+	 * N.B.: the notification manager can be null.
+	 * 
+	 * @param notificationManager the adapter to register to the notification
+	 *                            manager.
+	 * @param producer            the adapter to produce anomaly detection events. 
+	 */
+	public MiniSocs(final NotificationManager notificationManager, AMQPAnomalyDetectionProducer producer) {
+		this.users = new HashMap<>();
+		this.socialNetworks = new HashMap<>();
+		this.notificationManager = notificationManager;
+		this.producer = producer;
 	}
 
 	/**
@@ -443,6 +470,22 @@ public class MiniSocs implements MiniSocsAPI {
 			throw new UnfeasibleOperation("serialisation problem: " + ex.getMessage());
 		}
 		assert invariant();
+		Message msg =
+			new Message(
+				command.nameSocialNetwork(), command.pseudo(),
+				command.instant(), command.message()
+			);
+		AddNewMessageAndDetectAnomalyEvent addMessageAnomalyEvent =
+			new AddNewMessageAndDetectAnomalyEvent(msg);
+		try {
+			producer.publish(
+				UtilSerialiser.writeValueAsString(addMessageAnomalyEvent),
+				AddNewMessageAndDetectAnomalyEvent.class.getSimpleName()
+			);
+		} catch (IOException e) {
+			MINISOCS.warn("{}", () -> "failed to publish event: " + e.getLocalizedMessage());
+			throw new UnfeasibleOperation("failed to publish event: " + e.getLocalizedMessage());
+		}
 		MINISOCS.info("{}", () -> "End of postMessage");
 	}
 
@@ -536,6 +579,25 @@ public class MiniSocs implements MiniSocsAPI {
 		}
 		assert invariant();
 		MINISOCS.info("{}", () -> "End of emulateEndOfDay");
+	}
+
+	/**
+	 * traduces AddAnomalyDetectionCommand to AddAnomalyDetectionEvent and publishes the
+	 * event using the “produce“ adapter.
+	 */
+	public void addAnAnomalyDetectionType(AddAnomalyDetectionCommand command) throws UnfeasibleOperation {
+		MINISOCS.info("{}", () -> command);
+		AddAnomalyDetectionEvent anomalyDetectionEvent =
+			new AddAnomalyDetectionEvent(command.target(), command.anomalyType());
+		try {
+			producer.publish(
+				UtilSerialiser.writeValueAsString(anomalyDetectionEvent),
+				AddAnomalyDetectionEvent.class.getSimpleName()
+			);
+		} catch (IOException e) {
+			MINISOCS.warn("{}", () -> "failed to publish event: " + e.getLocalizedMessage());
+			throw new UnfeasibleOperation("failed to publish event: " + e.getLocalizedMessage());
+		}
 	}
 
 	@Override

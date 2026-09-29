@@ -17,7 +17,7 @@ public class AMQPAdapterProducer {
 	/**
 	 * the name of the exchange.
 	 */
-	public static final String EXCHANGE_NAME = AMQPNames.ANOMALY_DETECTION.toString();
+	public static final String EXCHANGE_NAME = AMQPNames.AMQP_EXCHANGE_NAME.toString();
 	/**
 	 * the number of connection retries.
 	 */
@@ -42,13 +42,11 @@ public class AMQPAdapterProducer {
 	/**
 	 * constructs a producer that produces log messages with the given routing key.
 	 * 
-	 * @param routingKey the routing key.
-	 * @param message    the log message.
 	 * @param host       the host name.
 	 * @throws IOException      the communication problems.
 	 * @throws TimeoutException broker to long to connect to.
 	 */
-	public AMQPAdapterProducer(final String routingKey, final String host) throws IOException, TimeoutException {
+	public AMQPAdapterProducer(final String host) throws IOException, TimeoutException {
 		ConnectionFactory factory = new ConnectionFactory();
 		factory.setHost(host);
 		int retries = 0;
@@ -72,7 +70,10 @@ public class AMQPAdapterProducer {
 		}
 		channel = connection.createChannel();
 		channel.exchangeDeclare(EXCHANGE_NAME, BuiltinExchangeType.TOPIC);
-		this.routingKey = routingKey;
+		this.routingKey = String.join(".",
+			AMQPNames.ANOMALY_DETECTION.toString(),
+			AMQPNames.ADMINISTRATOR.toString()
+		);
 	}
 
 	/**

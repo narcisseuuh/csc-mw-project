@@ -12,7 +12,6 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import anomalydetection.api.constants.AMQPNames;
 import anomalydetection.api.constants.AnomalyType;
 import anomalydetection.api.exceptions.UnfeasibleOperation;
 import anomalydetection.api.port.driving.fordetecting.api.DetectionTarget;
@@ -24,7 +23,6 @@ import anomalydetection.common.UtilSerialiser;
 class AnomalyDetectionIT {
 
     private final String HOST = "localhost";
-    private final String ANOMALY_DETECTION = AMQPNames.ANOMALY_DETECTION.toString();
     private final String ADMINISTRATOR = "administrator";
 
     private AMQPAdapterConsumer consumer;
@@ -36,12 +34,7 @@ class AnomalyDetectionIT {
 		Awaitility.setDefaultPollInterval(200, TimeUnit.MILLISECONDS);
 		Awaitility.setDefaultTimeout(5, TimeUnit.SECONDS);
         producer =
-            new AMQPAdapterProducer(
-                String.join(".", 
-                    ANOMALY_DETECTION, ADMINISTRATOR
-                ),
-                HOST
-            );
+            new AMQPAdapterProducer(HOST);
         consumer =
             new AMQPAdapterConsumer(
                 ADMINISTRATOR,

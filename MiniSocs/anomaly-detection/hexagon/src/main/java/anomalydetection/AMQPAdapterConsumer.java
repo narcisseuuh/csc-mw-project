@@ -13,6 +13,7 @@ import com.rabbitmq.client.DefaultConsumer;
 import com.rabbitmq.client.Envelope;
 
 import anomalydetection.api.exceptions.UnfeasibleOperation;
+import anomalydetection.api.constants.AMQPNames;
 import anomalydetection.api.port.driving.fordetecting.events.Event;
 import anomalydetection.api.port.driving.fordetecting.api.AnomalyDetectionAPI;
 import anomalydetection.api.port.driving.fordetecting.events.AddAnomalyDetectionEvent;
@@ -107,7 +108,7 @@ public class AMQPAdapterConsumer {
 		channel.exchangeDeclare(AMQPAdapterProducer.EXCHANGE_NAME, BuiltinExchangeType.TOPIC);
 		queueName = channel.queueDeclare().getQueue();
 		for (String bindingKey : bindingKeys) {
-			String key = String.join(".", AMQPAdapterProducer.EXCHANGE_NAME, consumerName, bindingKey);
+			String key = genRoutingKey(AMQPNames.MINISOCS_FRONTEND.toString(), consumerName, bindingKey);
 			System.out.println(" [x] Consumer " + consumerName + " binds queue " + queueName + " to exchange "
 					+ AMQPAdapterProducer.EXCHANGE_NAME + " with routing key " + key);
 			channel.queueBind(queueName, AMQPAdapterProducer.EXCHANGE_NAME, key);
@@ -125,11 +126,13 @@ public class AMQPAdapterConsumer {
 				totalNbMsgReceived.incrementAndGet();
 				System.out.println(" [x] Consumer received enveloppe with routing Key : " + routingKey);
 				try {
-					if (routingKey.equals(genRoutingKey(consumerName, AddAnomalyDetectionEvent.class))) {
+					if (routingKey.equals(genRoutingKey(AMQPNames.MINISOCS_FRONTEND.toString(), consumerName,
+						AddAnomalyDetectionEvent.class))) {
 						anomalyDetector.addAnAnomalyDetectionType(
 							UtilSerialiser.readValue(message, AddAnomalyDetectionEvent.class)
 						);
-					} else if (routingKey.equals(genRoutingKey(consumerName, AddNewMessageAndDetectAnomalyEvent.class))) {
+					} else if (routingKey.equals(genRoutingKey(AMQPNames.MINISOCS_FRONTEND.toString(), consumerName,
+						AddNewMessageAndDetectAnomalyEvent.class))) {
 						anomalyDetector.addNewMessageAndPerformAnomalyDetection(
 							UtilSerialiser.readValue(message, AddNewMessageAndDetectAnomalyEvent.class)
 						);
@@ -141,8 +144,12 @@ public class AMQPAdapterConsumer {
 		};
 	}
 
-	private<T extends Event> String genRoutingKey(String consumerName, Class<T> event) {
-		return String.join(".", AMQPAdapterProducer.EXCHANGE_NAME, consumerName, event.getSimpleName());
+	private<T extends Event> String genRoutingKey(String producerName, String consumerName, Class<T> event) {
+		return String.join(".", producerName, consumerName, event.getSimpleName());
+	}
+
+	private String genRoutingKey(String producerName, String consumerName, String bindingKey) {
+		return String.join(".", producerName, consumerName, bindingKey);
 	}
 
 	/**

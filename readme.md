@@ -98,3 +98,15 @@ of a task list (as proposed in the Labs).
   Setting up integration test for this pipeline in AnomalyDetectionIT.java to make sure
   the consumer properly receives events and also properly forwards AnomalyDetectionEvents
   to the administrators.
+
+- TP03 BONUS: Integrating the MiniSocs Frontend microservice with the Anomaly Detection microservice.
+  Setting up integration between the MiniSocs Frontend and the Anomaly Detection Service
+  by injecting a new adapter (see AMQPAnomalyDetectionProducer.java) to MiniSocs and adding a
+  new endpoint to the API (`/anomaly/add`) which forwards the command as an event to the
+  Anomaly Detection microservice. This integration is tested in TestRESTAccessAnomalyEventIT.java
+  by adding a new anomaly detector, and then trying to trigger it through sending a message with
+  inappropriate content.
+
+  | Use case | URI path | Resource class | HTTP method | Inputs | Outputs |
+  | --- | --- | --- | --- | --- | --- |
+  | adds a type of anomalies for a detection target. | `/anomaly/add` | `AnomalyDetectionResource.java` | PUT | `AddAnomalyDetectionCommand` as body | / |
