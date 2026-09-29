@@ -90,3 +90,11 @@ of a task list (as proposed in the Labs).
   | add a member to a social network | `/socialnetwork/{socialnetwork}/add_member` | `SocialNetworkResource` | PUT | `socialnetwork` path parameter; moderator `pseudo` query parameter; member pseudo as body | / |
 
   These endpoints are tested with a mock server set up on `TestRESTAdapter.java`.
+
+- TP03: AMQP for linking microservices MiniSocs Frontend and Anomaly Detection
+  Setting up a producer and a consumer sending/receiving AddNewMessageAndDetectAnomalyEvent
+  and AddAnomalyDetectionEvent. Exchanging with topic type producer.consumer.eventname.
+  Instantiating a dialog between producer and consumer in MainAnomalyDetection.java.
+  Setting up integration test for this pipeline in AnomalyDetectionIT.java to make sure
+  the consumer properly receives events and also properly forwards AnomalyDetectionEvents
+  to the administrators.

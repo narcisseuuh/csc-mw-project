@@ -15,7 +15,7 @@ CLASSPATH=${CLASSPATH}${PATHSEP}${ROOTPATH}/target/dependency/*${PATHSEP}${ROOTP
 
 # TODO put your path+class with the main method for running the Anomaly Detection microservice
 # TODO same modification to do in shell script run_integration.sh
-CLASS=anomalydetection.startup.MYMainAnomalyDetection
+CLASS=anomalydetection.startup.MainAnomalyDetection
 
 # Start the client
 CMD="java --add-opens=java.base/java.lang=ALL-UNNAMED -cp ${CLASSPATH} ${CLASS} ${ARGS}"

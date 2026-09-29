@@ -22,6 +22,7 @@ package anomalydetection;
 
 import static anomalydetection.common.Log.ANOMALY;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -29,10 +30,12 @@ import java.util.Map;
 
 import anomalydetection.api.constants.AnomalyType;
 import anomalydetection.api.exceptions.UnfeasibleOperation;
+import anomalydetection.api.port.driven.foralerting.events.AnomalyDetectionEvent;
 import anomalydetection.api.port.driving.fordetecting.api.AnomalyDetectionAPI;
 import anomalydetection.api.port.driving.fordetecting.api.DetectionTarget;
 import anomalydetection.api.port.driving.fordetecting.events.AddAnomalyDetectionEvent;
 import anomalydetection.api.port.driving.fordetecting.events.AddNewMessageAndDetectAnomalyEvent;
+import anomalydetection.common.UtilSerialiser;
 
 /**
  * This class is the facade of the software application.
@@ -44,14 +47,19 @@ public class AnomalyDetection implements AnomalyDetectionAPI {
 	 * the collection of detectors, per targets.
 	 */
 	private Map<DetectionTarget, List<AnomalyDetector>> detectors;
+	/**
+	 * the producer for delegating publication of incidents.
+	 */
+	private AMQPAdapterProducer producer;
 
 	/**
 	 * constructs the hexagon.
 	 * 
 	 * @param forAlerting the reference to the driven adapter for alerting.
 	 */
-	public AnomalyDetection() {
+	public AnomalyDetection(final AMQPAdapterProducer producer) {
 		this.detectors = new HashMap<>();
+		this.producer = producer;
 	}
 
 	@Override
@@ -103,6 +111,23 @@ public class AnomalyDetection implements AnomalyDetectionAPI {
 			var matchingDetectors = targetDetectors.stream().filter(d -> d.check(event.message().content())).toList();
 			ANOMALY.info("{}",
 					() -> "anomaly detection for " + matchingDetectors.stream().map(d -> d.type().name()).toList());
+			for (AnomalyDetector detector : matchingDetectors) {
+				AnomalyDetectionEvent anomalyEvent =
+					new AnomalyDetectionEvent(
+						event.message().userPseudo(),
+						event.message().nameSocialNetwork(),
+						event.message().instant(),
+						detector.type()
+					);
+				try {
+					producer.publish(
+						UtilSerialiser.writeValueAsString(anomalyEvent),
+						AnomalyDetectionEvent.class.getSimpleName()
+					);
+				} catch (IOException e) {
+					ANOMALY.error("{}", () -> e.getLocalizedMessage());
+				}
+			}
 		}
 		ANOMALY.info("{}", () -> "End of addNewMessageAndPerformAnomalyDetection");
 	}
