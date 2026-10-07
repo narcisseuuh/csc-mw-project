@@ -26,12 +26,16 @@ import java.util.concurrent.SubmissionPublisher;
 
 import minisocs.api.constants.NewMessageNotificationStrategy;
 import minisocs.api.exceptions.UnfeasibleOperation;
+import minisocs.api.port.driven.fornotifying.ForRegistering;
+import minisocs.api.port.driven.fornotifying.Notification;
+import minisocs.api.port.driven.fornotifying.NotificationConsumer;
+import minisocs.api.port.driven.fornotifying.TypeNotification;
 
 /**
  * This class implements the notification of moderation requests and new
  * messages using the Java Flow API.
  */
-public class NotificationManager {
+public class NotificationManager implements ForRegistering {
 	/**
 	 * the producers of moderation messages.
 	 */

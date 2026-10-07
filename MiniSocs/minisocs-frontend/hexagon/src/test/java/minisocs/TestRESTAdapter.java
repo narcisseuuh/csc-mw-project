@@ -39,13 +39,18 @@ import minisocs.api.port.driving.forrequestingminisocs.returnvalues.UserReturnVa
 import minisocs.beans.SocialNetworkListBean;
 import minisocs.beans.UserListBean;
 import minisocs.common.UtilSerialiser;
+import minisocs.rest.AbstractResource;
+import minisocs.rest.ParticipationResource;
+import minisocs.rest.ReadyResource;
+import minisocs.rest.SocialNetworkResource;
+import minisocs.rest.UserResource;
 
 class TestRESTAdapter {
 	private String baseURI = null;
 	private HttpServer server = null;
 	private Client client = null;
 	private WebTarget service = null;
-  private MiniSocs miniSocs = null;
+  private MiniSocsAPI miniSocs = null;
   private List<UserReturnValue> users = List.of(
     new UserReturnValue("pseudo1", "name1", "firstName1", "email1@courriel.fr", NewMessageNotificationStrategy.DAILY),
     new UserReturnValue("pseudo2", "name2", "firstName2", "email2@courriel.fr", NewMessageNotificationStrategy.DAILY),

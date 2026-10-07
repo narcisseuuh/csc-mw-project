@@ -35,6 +35,9 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 
 import minisocs.api.constants.NewMessageNotificationStrategy;
 import minisocs.api.exceptions.UnfeasibleOperation;
+import minisocs.api.port.driven.fornotifying.ForRegistering;
+import minisocs.api.port.driven.fornotifying.Notification;
+import minisocs.api.port.driven.fornotifying.TypeNotification;
 import minisocs.api.port.driving.forrequestingminisocs.returnvalues.NewMessage;
 import minisocs.api.port.driving.forrequestingminisocs.returnvalues.NewMessages;
 import minisocs.common.UtilSerialiser;
@@ -178,7 +181,7 @@ public class SocialNetwork {
 	 * @param notificationManager the notification manager for call to subscribe.
 	 * @throws UnfeasibleOperation in case of problem with the preconditions.
 	 */
-	public void addMember(final User moderator, final User newMember, final NotificationManager notificationManager)
+	public void addMember(final User moderator, final User newMember, final ForRegistering notificationManager)
 			throws UnfeasibleOperation {
 		if (moderator == null) {
 			throw new IllegalArgumentException("moderator cannot be null");
@@ -215,7 +218,7 @@ public class SocialNetwork {
 	 *                                 moderation request or the new message.
 	 */
 	public void postMessage(final User member, final String content, final Instant instant,
-			final NotificationManager notificationManager) throws UnfeasibleOperation, JsonProcessingException {
+			final ForRegistering notificationManager) throws UnfeasibleOperation, JsonProcessingException {
 		if (member == null) {
 			throw new IllegalArgumentException("member cannot be null");
 		}
@@ -238,14 +241,14 @@ public class SocialNetwork {
 					.forEach(p2 -> p2.updateInstantLastMessageRead());
 			if (notificationManager != null) {
 				notificationManager.notify(name,
-						new Notification(TypeNotification.NEW_MESSAGE, Notification.JSON_SERIALISATION_MAPPER
+						new Notification(TypeNotification.NEW_MESSAGE, UtilSerialiser
 								.writeValueAsString(new NewMessages(new NewMessage(name, instant, content)))));
 			}
 		} else {
 			messages.put(instant, new Message(p, content, instant, MessageState.AWAITING_MODERATION));
 			if (notificationManager != null) {
 				notificationManager.notify(name,
-						new Notification(TypeNotification.MODERATION_REQUEST, Notification.JSON_SERIALISATION_MAPPER
+						new Notification(TypeNotification.MODERATION_REQUEST, UtilSerialiser
 								.writeValueAsString(new RequestForModeration(name, instant))));
 			}
 		}
@@ -265,7 +268,7 @@ public class SocialNetwork {
 	 *                                 message.
 	 */
 	public void moderateMessage(final User moderator, final Instant instant, final boolean decision,
-			final NotificationManager notificationManager) throws UnfeasibleOperation, JsonProcessingException {
+			final ForRegistering notificationManager) throws UnfeasibleOperation, JsonProcessingException {
 		if (moderator == null) {
 			throw new IllegalArgumentException("moderator cannot be null");
 		}
@@ -292,7 +295,7 @@ public class SocialNetwork {
 					.forEach(p2 -> p2.updateInstantLastMessageRead());
 			if (notificationManager != null) {
 				notificationManager.notify(name,
-						new Notification(TypeNotification.NEW_MESSAGE, Notification.JSON_SERIALISATION_MAPPER
+						new Notification(TypeNotification.NEW_MESSAGE, UtilSerialiser
 								.writeValueAsString(new NewMessage(name, instant, msg.getContent()))));
 			}
 		}
@@ -337,7 +340,7 @@ public class SocialNetwork {
 	 * @throws JsonProcessingException in case of problem when serialising new
 	 *                                 messages.
 	 */
-	public void emulateEndOfDay(final NotificationManager notificationManager) throws JsonProcessingException {
+	public void emulateEndOfDay(final ForRegistering notificationManager) throws JsonProcessingException {
 		if (!snState.equals(SocialNetworkState.OPEN)) {
 			throw new IllegalStateException("the social network is not open");
 		}
@@ -350,7 +353,7 @@ public class SocialNetwork {
 						.toArray(new NewMessage[0]));
 				if (notificationManager != null) {
 					notificationManager.notify(name, new Notification(TypeNotification.NEW_MESSAGES,
-							Notification.JSON_SERIALISATION_MAPPER.writeValueAsString(msgs)));
+							UtilSerialiser.writeValueAsString(msgs)));
 				}
 			}
 		}

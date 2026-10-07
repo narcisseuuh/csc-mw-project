@@ -1,4 +1,4 @@
-package minisocs;
+package minisocs.rest;
 
 import minisocs.api.exceptions.UnfeasibleOperation;
 import minisocs.api.port.driving.forrequestingminisocs.commands.ModerateMessageCommand;

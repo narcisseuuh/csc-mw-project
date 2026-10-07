@@ -110,3 +110,27 @@ of a task list (as proposed in the Labs).
   | Use case | URI path | Resource class | HTTP method | Inputs | Outputs |
   | --- | --- | --- | --- | --- | --- |
   | adds a type of anomalies for a detection target. | `/anomaly/add` | `AnomalyDetectionResource.java` | PUT | `AddAnomalyDetectionCommand` as body | / |
+
+- TP04: SSE for notifications of the MiniSocs Frontend microservice
+  replacing the Java Flow API notification adapter with an SSE adapter while
+  keeping the functional code independent from the notification middleware.
+  The SSE server creates broadcasters for each social network and sends new
+  message notifications to clients through persistent event-stream connections.
+
+  | Use case | URI path | Resource class | HTTP method | Inputs | Outputs |
+  | --- | --- | --- | --- | --- | --- |
+  | / | `/isready` | `ReadyResource` | GET | / | `isready` |
+  | create SSE infrastructure for a social network | `/notification/create` | `NotificationResource` | POST | `snname` as query parameter | / |
+  | register for new messages | `/notification/register` | `NotificationResource` | GET | `snname` and `strategy` as query parameters | `text/event-stream` |
+
+  These endpoints are tested in `TestSSEAdapter.java` with the REST adapter also set up.
+
+- TP04 BONUS: SSE for moderation request notifications
+  adding the SSE registration endpoint for moderators and broadcasting
+  moderation requests to the connected clients.
+
+  | Use case | URI path | Resource class | HTTP method | Inputs | Outputs |
+  | --- | --- | --- | --- | --- | --- |
+  | register for moderation requests | `/notification/registermoderator` | `NotificationResource` | GET | `snname`  as query parameter | `text/event-stream` |
+
+  This new endpoint is also tested in `TestSSEAdapter.java`.

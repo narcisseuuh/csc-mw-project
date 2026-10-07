@@ -23,6 +23,7 @@ package minisocs;
 import java.util.List;
 
 import minisocs.api.exceptions.UnfeasibleOperation;
+import minisocs.api.port.driven.fornotifying.NotificationConsumer;
 import minisocs.api.port.driving.forrequestingminisocs.commands.AddAnomalyDetectionCommand;
 import minisocs.api.port.driving.forrequestingminisocs.commands.AddMemberToSocialNetworkCommand;
 import minisocs.api.port.driving.forrequestingminisocs.commands.AddUserCommand;

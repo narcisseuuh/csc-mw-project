@@ -1,4 +1,4 @@
-package minisocs;
+package minisocs.rest;
 // Defined in jsr311
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.Path;

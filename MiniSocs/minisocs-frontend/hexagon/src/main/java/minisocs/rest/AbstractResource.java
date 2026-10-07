@@ -1,4 +1,6 @@
-package minisocs;
+package minisocs.rest;
+
+import minisocs.MiniSocsAPI;
 
 /**
  * This class defines the common behaviour of all the REST resources.

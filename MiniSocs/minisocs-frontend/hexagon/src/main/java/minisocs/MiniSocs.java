@@ -35,6 +35,8 @@ import anomalydetection.api.port.driving.fordetecting.events.AddNewMessageAndDet
 import minisocs.api.constants.NewMessageNotificationStrategy;
 import minisocs.api.exceptions.UnfeasibleOperation;
 import minisocs.api.port.driven.fordetecting.api.events.AddAnomalyDetectionEvent;
+import minisocs.api.port.driven.fornotifying.ForRegistering;
+import minisocs.api.port.driven.fornotifying.NotificationConsumer;
 import minisocs.api.port.driving.forrequestingminisocs.commands.AddAnomalyDetectionCommand;
 import minisocs.api.port.driving.forrequestingminisocs.commands.AddMemberToSocialNetworkCommand;
 import minisocs.api.port.driving.forrequestingminisocs.commands.AddUserCommand;
@@ -70,7 +72,7 @@ public class MiniSocs implements MiniSocsAPI {
 	 * the adapter to register to the notification manager that is paired with the
 	 * Façade. It can be null.
 	 */
-	private NotificationManager notificationManager;
+	private ForRegistering notificationManager;
 	/**
 	 * the adapter to produce AnomalyDetectionEvents.
 	 */
@@ -85,7 +87,7 @@ public class MiniSocs implements MiniSocsAPI {
 	 * @param notificationManager the adapter to register to the notification
 	 *                            manager.
 	 */
-	public MiniSocs(final NotificationManager notificationManager) {
+	public MiniSocs(final ForRegistering notificationManager) {
 		this.users = new HashMap<>();
 		this.socialNetworks = new HashMap<>();
 		this.notificationManager = notificationManager;
@@ -101,7 +103,7 @@ public class MiniSocs implements MiniSocsAPI {
 	 *                            manager.
 	 * @param producer            the adapter to produce anomaly detection events. 
 	 */
-	public MiniSocs(final NotificationManager notificationManager, AMQPAnomalyDetectionProducer producer) {
+	public MiniSocs(final ForRegistering notificationManager, AMQPAnomalyDetectionProducer producer) {
 		this.users = new HashMap<>();
 		this.socialNetworks = new HashMap<>();
 		this.notificationManager = notificationManager;
@@ -122,7 +124,7 @@ public class MiniSocs implements MiniSocsAPI {
 	 * 
 	 * @param notificationManager the new reference.
 	 */
-	public void setNotificationManager(final NotificationManager notificationManager) {
+	public void setNotificationManager(final ForRegistering notificationManager) {
 		if (notificationManager == null) {
 			throw new IllegalArgumentException("the notification manager cannot be null");
 		}
@@ -477,14 +479,16 @@ public class MiniSocs implements MiniSocsAPI {
 			);
 		AddNewMessageAndDetectAnomalyEvent addMessageAnomalyEvent =
 			new AddNewMessageAndDetectAnomalyEvent(msg);
-		try {
-			producer.publish(
-				UtilSerialiser.writeValueAsString(addMessageAnomalyEvent),
-				AddNewMessageAndDetectAnomalyEvent.class.getSimpleName()
-			);
-		} catch (IOException e) {
-			MINISOCS.warn("{}", () -> "failed to publish event: " + e.getLocalizedMessage());
-			throw new UnfeasibleOperation("failed to publish event: " + e.getLocalizedMessage());
+		if (producer != null) {
+			try {
+				producer.publish(
+					UtilSerialiser.writeValueAsString(addMessageAnomalyEvent),
+					AddNewMessageAndDetectAnomalyEvent.class.getSimpleName()
+				);
+			} catch (IOException e) {
+				MINISOCS.warn("{}", () -> "failed to publish event: " + e.getLocalizedMessage());
+				throw new UnfeasibleOperation("failed to publish event: " + e.getLocalizedMessage());
+			}
 		}
 		MINISOCS.info("{}", () -> "End of postMessage");
 	}

@@ -1,10 +1,11 @@
-package minisocs;
+package minisocs.rest;
 
 import minisocs.api.exceptions.UnfeasibleOperation;
 import minisocs.api.port.driving.forrequestingminisocs.commands.AddUserCommand;
 import minisocs.api.port.driving.forrequestingminisocs.commands.DeactivateUserAccountCommand;
 import minisocs.beans.UserListBean;
 import minisocs.common.UtilSerialiser;
+
 import com.fasterxml.jackson.core.JsonProcessingException;
 
 // Defined in jsr311

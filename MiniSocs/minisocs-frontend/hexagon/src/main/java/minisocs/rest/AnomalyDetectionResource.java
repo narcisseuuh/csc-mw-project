@@ -1,4 +1,4 @@
-package minisocs;
+package minisocs.rest;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 
