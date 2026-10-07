@@ -9,8 +9,13 @@ sleep 1
 podman run -itd --name rabbitmq -p 5672:5672 -p 15672:15672 docker.io/library/rabbitmq:4.1.4-management
 sleep 5
 
+(cd hexagon; sh start_derby_database.sh localhost 1621)
+sleep 5
+
 (cd hexagon; mvn failsafe:integration-test failsafe:verify)
 result=$?
+
+(cd hexagon; sh stop_derby_database.sh localhost 1621)
 
 # stop the rabbitmq server
 podman stop rabbitmq

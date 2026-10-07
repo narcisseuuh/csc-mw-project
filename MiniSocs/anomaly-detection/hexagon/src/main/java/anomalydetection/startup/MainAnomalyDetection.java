@@ -4,10 +4,13 @@ import java.io.IOException;
 import java.util.concurrent.TimeoutException;
 
 import org.apache.logging.log4j.Level;
+import org.awaitility.Awaitility;
 
 import anomalydetection.AMQPAdapterConsumer;
 import anomalydetection.AMQPAdapterProducer;
+import anomalydetection.DBServer;
 import anomalydetection.api.constants.AMQPNames;
+import anomalydetection.api.constants.ORMEclipseLink;
 import anomalydetection.common.Log;
 
 /**
@@ -18,12 +21,24 @@ public final class MainAnomalyDetection {
 
 	private AMQPAdapterConsumer consumer = null;
 	private AMQPAdapterProducer producer = null;
+	private DBServer derbyServer = null;
 
 	private MainAnomalyDetection(
 		final String consumerName, final String host
 	) throws IOException, TimeoutException {
+		derbyServer = new DBServer(host, ORMEclipseLink.NETWORKSERVER_PORT);
+		derbyServer.trace(true);
+		derbyServer.start();
+		Awaitility.await().until(() -> {
+		  try { 
+		    derbyServer.ping();
+		  } catch (Exception ex) {
+		    return false;
+		  }
+		  return true;
+		});
 		producer = new AMQPAdapterProducer(host);
-		consumer = new AMQPAdapterConsumer(consumerName, host, producer);
+		consumer = new AMQPAdapterConsumer(derbyServer, consumerName, host, producer);
 	}
 
 	/**
@@ -49,7 +64,7 @@ public final class MainAnomalyDetection {
 					AMQPNames.ANOMALY_DETECTION.toString(), brokerURI
 				);
 			anomalyDetection.consumer.consume();
-		} catch (IOException | TimeoutException e) {
+		} catch (Exception e) {
 			System.out.println("failed: " + e.getLocalizedMessage());
 		}
 		Thread.currentThread().join();

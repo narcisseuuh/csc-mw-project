@@ -31,6 +31,7 @@ import java.util.Map;
 import anomalydetection.api.constants.AnomalyType;
 import anomalydetection.api.exceptions.UnfeasibleOperation;
 import anomalydetection.api.port.driven.foralerting.events.AnomalyDetectionEvent;
+import anomalydetection.api.port.driven.forstoringincidents.model.AnomalyDetectionIncident;
 import anomalydetection.api.port.driving.fordetecting.api.AnomalyDetectionAPI;
 import anomalydetection.api.port.driving.fordetecting.api.DetectionTarget;
 import anomalydetection.api.port.driving.fordetecting.events.AddAnomalyDetectionEvent;
@@ -51,15 +52,20 @@ public class AnomalyDetection implements AnomalyDetectionAPI {
 	 * the producer for delegating publication of incidents.
 	 */
 	private AMQPAdapterProducer producer;
+	/**
+	 * storage for incidents.
+	 */
+	private ForStoringIncidents incidentsStorage;
 
 	/**
 	 * constructs the hexagon.
 	 * 
 	 * @param forAlerting the reference to the driven adapter for alerting.
 	 */
-	public AnomalyDetection(final AMQPAdapterProducer producer) {
+	public AnomalyDetection(final AMQPAdapterProducer producer, final ForStoringIncidents incidentsStorage) {
 		this.detectors = new HashMap<>();
 		this.producer = producer;
+		this.incidentsStorage = incidentsStorage;
 	}
 
 	@Override
@@ -119,6 +125,13 @@ public class AnomalyDetection implements AnomalyDetectionAPI {
 						event.message().instant(),
 						detector.type()
 					);
+				AnomalyDetectionIncident anomalyIncident = new AnomalyDetectionIncident();
+				anomalyIncident.setContent(event.message().content());
+				anomalyIncident.setPseudo(event.message().userPseudo());
+				anomalyIncident.setSnname(event.message().nameSocialNetwork());
+				anomalyIncident.setType(detector.type().name());
+				anomalyIncident.setInstant(event.message().instant().toString());
+				incidentsStorage.storeIncident(anomalyIncident);
 				try {
 					producer.publish(
 						UtilSerialiser.writeValueAsString(anomalyEvent),

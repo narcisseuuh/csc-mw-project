@@ -134,3 +134,8 @@ of a task list (as proposed in the Labs).
   | register for moderation requests | `/notification/registermoderator` | `NotificationResource` | GET | `snname`  as query parameter | `text/event-stream` |
 
   This new endpoint is also tested in `TestSSEAdapter.java`.
+
+- TP05: ORM Persistence for microservice Anomaly Detection
+  adding an ORM for persistent storage of incidents. Setting up JUnit testing
+  for the adapter, integrating it into the anomaly detection façade and setting up
+  an extra integration test to ensure correct triggering of database writes.

@@ -80,8 +80,11 @@ public class AMQPAdapterConsumer {
 	 * @throws IOException      the communication problems.
 	 * @throws TimeoutException broker to long to connect to.
 	 */
-	public AMQPAdapterConsumer(String consumerName, String host, AMQPAdapterProducer producer) throws IOException, TimeoutException {
-		anomalyDetector = new AnomalyDetection(producer);
+	public AMQPAdapterConsumer(
+		DBServer derbyServer, String consumerName, String host, AMQPAdapterProducer producer
+	) throws IOException, TimeoutException {
+		var incidentsStorer = new ForStoringIncidents(derbyServer);
+		anomalyDetector = new AnomalyDetection(producer, incidentsStorer);
 		ConnectionFactory factory = new ConnectionFactory();
 		factory.setHost(host);
 		int retries = 0;
@@ -108,7 +111,7 @@ public class AMQPAdapterConsumer {
 		channel.exchangeDeclare(AMQPAdapterProducer.EXCHANGE_NAME, BuiltinExchangeType.TOPIC);
 		queueName = channel.queueDeclare().getQueue();
 		for (String bindingKey : bindingKeys) {
-			String key = genRoutingKey(AMQPNames.MINISOCS_FRONTEND.toString(), consumerName, bindingKey);
+			String key = genRoutingKey(AMQPNames.ANOMALY_DETECTION.toString(), consumerName, bindingKey);
 			System.out.println(" [x] Consumer " + consumerName + " binds queue " + queueName + " to exchange "
 					+ AMQPAdapterProducer.EXCHANGE_NAME + " with routing key " + key);
 			channel.queueBind(queueName, AMQPAdapterProducer.EXCHANGE_NAME, key);
@@ -126,12 +129,12 @@ public class AMQPAdapterConsumer {
 				totalNbMsgReceived.incrementAndGet();
 				System.out.println(" [x] Consumer received enveloppe with routing Key : " + routingKey);
 				try {
-					if (routingKey.equals(genRoutingKey(AMQPNames.MINISOCS_FRONTEND.toString(), consumerName,
+					if (routingKey.equals(genRoutingKey(AMQPNames.ANOMALY_DETECTION.toString(), consumerName,
 						AddAnomalyDetectionEvent.class))) {
 						anomalyDetector.addAnAnomalyDetectionType(
 							UtilSerialiser.readValue(message, AddAnomalyDetectionEvent.class)
 						);
-					} else if (routingKey.equals(genRoutingKey(AMQPNames.MINISOCS_FRONTEND.toString(), consumerName,
+					} else if (routingKey.equals(genRoutingKey(AMQPNames.ANOMALY_DETECTION.toString(), consumerName,
 						AddNewMessageAndDetectAnomalyEvent.class))) {
 						anomalyDetector.addNewMessageAndPerformAnomalyDetection(
 							UtilSerialiser.readValue(message, AddNewMessageAndDetectAnomalyEvent.class)

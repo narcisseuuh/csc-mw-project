@@ -13,6 +13,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import anomalydetection.api.constants.AnomalyType;
+import anomalydetection.api.constants.ORMEclipseLink;
 import anomalydetection.api.exceptions.UnfeasibleOperation;
 import anomalydetection.api.port.driving.fordetecting.api.DetectionTarget;
 import anomalydetection.api.port.driving.fordetecting.events.AddAnomalyDetectionEvent;
@@ -27,6 +28,7 @@ class AnomalyDetectionIT {
 
     private AMQPAdapterConsumer consumer;
     private AMQPAdapterProducer producer;
+    private DBServer derbyServer;
 
     @BeforeEach
     void setUp() throws IOException, TimeoutException, UnfeasibleOperation {
@@ -35,8 +37,18 @@ class AnomalyDetectionIT {
 		Awaitility.setDefaultTimeout(5, TimeUnit.SECONDS);
         producer =
             new AMQPAdapterProducer(HOST);
+        derbyServer = new DBServer(HOST, ORMEclipseLink.NETWORKSERVER_PORT);
+        Awaitility.await().until(() -> {
+		  try { 
+		    derbyServer.ping();
+		  } catch (Exception ex) {
+		    return false;
+		  }
+		  return true;
+		});
         consumer =
             new AMQPAdapterConsumer(
+                derbyServer,
                 ADMINISTRATOR,
                 HOST,
                 producer
@@ -48,7 +60,7 @@ class AnomalyDetectionIT {
     }
 
     @AfterEach
-    void tearDown() throws IOException, TimeoutException {
+    void tearDown() throws Exception {
         consumer.close();
         producer.close();
     }

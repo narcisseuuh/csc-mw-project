@@ -56,4 +56,9 @@ public interface ForStoringIncidentsAPI {
 	 * @param snName the name of the social network.
 	 */
 	List<AnomalyDetectionIncident> getIncidentsInSocialNetwork(String snName);
+
+	/**
+	 * delets all incidents.
+	 */
+	void deleteAllIncidents();
 }
