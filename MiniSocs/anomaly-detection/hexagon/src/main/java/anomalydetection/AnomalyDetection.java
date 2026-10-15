@@ -30,9 +30,12 @@ import java.util.Map;
 
 import anomalydetection.api.constants.AnomalyType;
 import anomalydetection.api.exceptions.UnfeasibleOperation;
+import anomalydetection.api.port.driven.foralerting.api.ForAlertingAPI;
 import anomalydetection.api.port.driven.foralerting.events.AnomalyDetectionEvent;
+import anomalydetection.api.port.driven.forstoringincidents.api.ForStoringIncidentsAPI;
 import anomalydetection.api.port.driven.forstoringincidents.model.AnomalyDetectionIncident;
 import anomalydetection.api.port.driving.fordetecting.api.AnomalyDetectionAPI;
+import anomalydetection.api.port.driving.fordetecting.api.AnomalyDetector;
 import anomalydetection.api.port.driving.fordetecting.api.DetectionTarget;
 import anomalydetection.api.port.driving.fordetecting.events.AddAnomalyDetectionEvent;
 import anomalydetection.api.port.driving.fordetecting.events.AddNewMessageAndDetectAnomalyEvent;
@@ -51,18 +54,18 @@ public class AnomalyDetection implements AnomalyDetectionAPI {
 	/**
 	 * the producer for delegating publication of incidents.
 	 */
-	private AMQPAdapterProducer producer;
+	private ForAlertingAPI producer;
 	/**
 	 * storage for incidents.
 	 */
-	private ForStoringIncidents incidentsStorage;
+	private ForStoringIncidentsAPI incidentsStorage;
 
 	/**
 	 * constructs the hexagon.
 	 * 
 	 * @param forAlerting the reference to the driven adapter for alerting.
 	 */
-	public AnomalyDetection(final AMQPAdapterProducer producer, final ForStoringIncidents incidentsStorage) {
+	public AnomalyDetection(final ForAlertingAPI producer, final ForStoringIncidentsAPI incidentsStorage) {
 		this.detectors = new HashMap<>();
 		this.producer = producer;
 		this.incidentsStorage = incidentsStorage;

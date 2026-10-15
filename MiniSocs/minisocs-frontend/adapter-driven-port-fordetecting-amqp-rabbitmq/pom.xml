@@ -1,0 +1,30 @@
+<!--
+This file is part of the course CSC5002.
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+         http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>minisocs</groupId>
+    <artifactId>minisocs-frontend</artifactId>
+    <version>1.0-SNAPSHOT</version>
+  </parent>
+  <artifactId>minisocs-frontend.adapter-driven-fordetecting-amqp-rabbitmq</artifactId>
+  <packaging>jar</packaging>
+  <name>MINI SOCial networkS, frontend: the adapter for detecting anomalies with AMQP RabbitMQ</name>
+
+  <dependencies>
+    <dependency>
+      <groupId>minisocs</groupId>
+      <artifactId>minisocs-frontend.common-api</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>minisocs</groupId>
+      <artifactId>minisocs-anomaly-detection.common-api</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+  </dependencies>
+</project>

@@ -24,6 +24,7 @@ import java.util.Arrays;
 import java.util.List;
 
 import anomalydetection.api.constants.AnomalyType;
+import anomalydetection.api.port.driving.fordetecting.api.AnomalyDetector;
 
 /**
  * This class realises the detector of inappropriate vocabulary. The collection

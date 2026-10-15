@@ -139,3 +139,6 @@ of a task list (as proposed in the Labs).
   adding an ORM for persistent storage of incidents. Setting up JUnit testing
   for the adapter, integrating it into the anomaly detection façade and setting up
   an extra integration test to ensure correct triggering of database writes.
+
+- TP06 & TP06 BONUS: Ports & Adapters for microservices MiniSocs Frontend and Anomaly Detection
+  Setting up port adapters for minisocs frontend notifying system, anomaly detection, and requesting. Setting up port adapters for anomaly detection administrator alerting system, incidents storage and anomaly detection. Set up of startup modules for both parts of the project. This required setting up some extra interfaces which can be found in common/, and also rearranging the tests to go with the specific adapter they were intended to test.

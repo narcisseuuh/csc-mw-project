@@ -21,6 +21,7 @@ Contributor(s):
 package anomalydetection;
 
 import anomalydetection.api.constants.AnomalyType;
+import anomalydetection.api.port.driving.fordetecting.api.AnomalyDetector;
 
 /**
  * This class realises the detector of long messages.

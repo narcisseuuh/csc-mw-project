@@ -85,6 +85,10 @@ You need a Maven version >= 3.8.6
 
   <modules>
     <module>common-api</module>
+    <module>adapter-driven-port-forstoringincidents-orm-eclipselink</module>
+    <module>adapter-driven-port-foralerting-amqp-rabbitmq</module>
     <module>hexagon</module>
+    <module>adapter-driving-port-fordetecting-amqp-rabbitmq</module>
+    <module>startup</module>
   </modules>
 </project>

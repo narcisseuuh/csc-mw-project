@@ -40,5 +40,10 @@ Contributor(s):
       <artifactId>minisocs-anomaly-detection.common-api</artifactId>
       <version>${project.version}</version>
     </dependency>
+    <dependency>
+      <groupId>minisocs</groupId>
+      <artifactId>minisocs-frontend.adapter-driven-fordetecting-amqp-rabbitmq</artifactId>
+      <version>${project.version}</version>
+    </dependency>
   </dependencies>
 </project>
