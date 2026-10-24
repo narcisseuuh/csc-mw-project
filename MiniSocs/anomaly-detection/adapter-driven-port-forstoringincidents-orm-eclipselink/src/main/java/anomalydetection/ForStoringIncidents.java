@@ -11,7 +11,6 @@ import org.eclipse.persistence.config.TargetServer;
 import anomalydetection.api.constants.ORMEclipseLink;
 import anomalydetection.api.port.driven.forstoringincidents.api.ForStoringIncidentsAPI;
 import anomalydetection.api.port.driven.forstoringincidents.model.AnomalyDetectionIncident;
-import anomalydetection.DBServer;
 import jakarta.persistence.EntityManagerFactory;
 import jakarta.persistence.Persistence;
 import jakarta.persistence.spi.PersistenceUnitTransactionType;

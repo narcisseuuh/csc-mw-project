@@ -178,5 +178,7 @@ Contributor(s):
   <modules>
     <module>minisocs-frontend</module>
     <module>anomaly-detection</module>
+    <module>client-libraries</module>
+    <module>system-test</module>
   </modules>
 </project>

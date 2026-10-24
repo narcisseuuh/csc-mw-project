@@ -142,3 +142,7 @@ of a task list (as proposed in the Labs).
 
 - TP06 & TP06 BONUS: Ports & Adapters for microservices MiniSocs Frontend and Anomaly Detection
   Setting up port adapters for minisocs frontend notifying system, anomaly detection, and requesting. Setting up port adapters for anomaly detection administrator alerting system, incidents storage and anomaly detection. Set up of startup modules for both parts of the project. This required setting up some extra interfaces which can be found in common/, and also rearranging the tests to go with the specific adapter they were intended to test.
+
+- TP07: Client libraries and system tests
+  Setting up a client library for the MiniSocs frontend microservice REST and SSE server.
+  Adding integration and system tests for testing the library.

@@ -56,6 +56,6 @@ Milestone 5:
 - [x] ◇ P&A: Anomaly Detection microservice, starting and configuring
 
 Milestone 6:
-- [] ▢ Client library of the MiniSocs Frontend microservice
-- [] ▢ System test
+- [x] ▢ Client library of the MiniSocs Frontend microservice
+- [x] ▢ System test
 - [] ◇ Client library of the Anomaly Detection microservice

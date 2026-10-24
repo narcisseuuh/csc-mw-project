@@ -31,9 +31,9 @@ public final class MainMiniSocs {
                     "usage: MainMiniSocs <rabbitmq-host> <rest-base-uri> <sse-base-uri>");
         }
 
-        String rabbitMqHost = args[0];
-        URI restBaseUri = URI.create(args[1]);
-        URI sseBaseUri = URI.create(args[2]);
+        URI restBaseUri = URI.create(args[0]);
+        URI sseBaseUri = URI.create(args[1]);
+        String rabbitMqHost = args[2];
 
         try (var anomalyDetection = new AMQPForDetectingAdapter(rabbitMqHost)) {
             var sseAdapter = new SseAdapter(sseBaseUri);
